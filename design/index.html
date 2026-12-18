@@ -133,6 +133,19 @@ aside.notes{display:none}
 .nav button{background:none;border:1px solid rgba(154,164,178,.35);color:#F2EFE9;border-radius:4px;width:34px;height:28px;cursor:pointer;font:500 14px 'DM Sans',sans-serif}
 .nav button:hover{border-color:#F2EFE9}
 .nav a{color:#9AA4B2;text-decoration:none;border-bottom:1px solid rgba(154,164,178,.4)}
+
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(0.95rem,1.25cqw,1.15rem);line-height:1.55;color:rgba(43,50,64,.78);margin-top:.6em}
+.combwrap{display:grid;grid-template-columns:34% 1fr;gap:4cqw;align-items:center}
+.wheel{width:100%;height:auto;display:block}
+.ranked{display:flex;flex-direction:column;gap:1.1em}
+.ranked .tt{margin-bottom:.2em}
+.ranked .callout{padding:3.4% 4%;margin-top:.2em}
+.tiles.six .tile{padding:4.6% 6%}
+.phase .why{margin-top:.7em}
+.builds{display:block;margin-top:.9em;font-weight:600;font-size:clamp(0.75rem,0.94cqw,0.86rem);color:var(--chalk)}
+.ramp{display:flex;align-items:center;gap:.8em;font-weight:600;font-size:clamp(0.75rem,0.94cqw,0.86rem);color:var(--chalk)}
+.ramp i{flex:1;height:1.5px;background:rgba(242,239,233,.3);position:relative}
+.ramp i::after{content:'';position:absolute;right:0;top:-3.5px;border:4px solid transparent;border-left:6px solid rgba(242,239,233,.3);border-right:0}
 </style>
 </head>
 <body>
@@ -144,20 +157,20 @@ aside.notes{display:none}
     <div class="wordmark">CAIRN DIGITAL STUDIO</div>
     <div class="ember-bar"></div>
     <h1 class="cover-h">The Rush</h1>
-    <p class="lede">A design briefing. A customer-service speed game that turns out to be help desk security training, built to make one habit stick: verify before any MFA reset.</p>
-    <p class="cap" style="margin-top:2.2em">Jon Fitts · Founder &nbsp;·&nbsp; Play it at <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">fittsjk.github.io/the-rush</a></p>
+    <p class="lede">A design briefing.</p>
+    <p class="sub">A customer-service speed game that turns out to be help desk security training,<br>built to make one habit stick: verify before any MFA reset.</p>
+    <p class="cap" style="margin-top:2.2em">Jon Fitts &nbsp;·&nbsp; Play it at <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">fittsjk.github.io/the-rush</a></p>
   </div>
   <svg class="deco mark" viewBox="0 0 300 195" style="width:330px;right:-2%;bottom:13%;opacity:.11"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
-  <aside class="notes">Fifteen minutes in a browser. Everything at Ridgeline Resorts &amp; Casinos is fictional.</aside>
 </section>
 
 <!-- 02 BRIEF · SLATE -->
 <section class="slide slide-slate" id="s02">
   <div class="zone-a"><span class="slide-label">The Brief</span>
-  <h2>Attackers get past MFA by asking the help desk to reset it.</h2></div>
+  <h2>Start with the behavior, then build the world around it.</h2></div>
   <div class="zone-b">
-    <p class="lede">The caller sounds like a stressed colleague, knows the employee ID and birthday, and needs back in before the shift starts. A helpful agent resets the factor. The attacker now owns the account.</p>
+    <p class="lede">The directive was a small learning experience on a simple topic: MFA. As a behavioral simulation designer, my first question is what behavior we need to change, and how. Real attacks answer the first half. Attackers get past MFA by calling the help desk and asking for a reset.</p>
     <div class="nums">
       <div><span class="num">$100M</span><p><strong>MGM Resorts, 2023.</strong> Attackers talked their way past the IT help desk.</p></div>
       <div><span class="num">£300M</span><p><strong>Marks &amp; Spencer, 2025.</strong> Help desks were fooled into resetting passwords.</p></div>
@@ -167,51 +180,105 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 03 LEARNER · SLATE -->
+<!-- 03 SETTING + LEARNER · SLATE -->
 <section class="slide slide-slate" id="s03">
   <div class="zone-a"><span class="slide-label">The Learner</span>
-  <h2>Help desk agents decide in seconds, with the queue lit up.</h2></div>
+  <h2>Ridgeline’s helpline team means well. That is the opening.</h2></div>
   <div class="zone-b">
+    <p class="lede">To answer the second half, we built a place for the behavior to happen. Ridgeline Resorts &amp; Casinos is fictional, drawn from real cases. Its staff helpline handles resets and access requests for 60 properties. The team is quick, warm and proud of helping, and a social engineer counts on exactly that.</p>
     <div class="tiles t3">
       <div class="tile"><span class="tt">Who plays</span><p>Staff who take account and access requests by phone: IT help desks and front-line service desks.</p></div>
       <div class="tile"><span class="tt">Where</span><p>One sitting in a browser on a laptop or desktop, sound on. Nothing to install.</p></div>
       <div class="tile"><span class="tt">How long</span><p>About 15 minutes: 4 practice calls, the shift, the debrief and a second shift.</p></div>
     </div>
-    <div class="callout"><p><strong>The pressure is the job.</strong> Handle-time targets, a waiting queue and the urge to help all push toward the fast yes. The game recreates that pressure so the learner practices the check inside it.</p></div>
+    <div class="callout"><p><strong>The pressure is the job.</strong> Handle-time targets, a waiting queue and the urge to help all push toward the fast “yes.” The game simulates that pressure so the learner practices the check inside it.</p></div>
   </div>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 04 OBJECTIVES · CHALK -->
+<!-- 04 TARGET BEHAVIOR · CHALK -->
 <section class="slide slide-chalk" id="s04">
-  <div class="zone-a"><span class="slide-label">Learning Objective</span>
-  <h2>Learners identify potential MFA threats and take the right steps to verify identity.</h2></div>
+  <div class="zone-a"><span class="slide-label">Target Behavior</span>
+  <h2>Helpline staff will identify potential MFA threats and take appropriate verification steps.</h2></div>
   <div class="zone-b">
-    <div class="tiles t4">
+    <p class="lede">After training, before any MFA reset or new-device enrollment, staff verify out of band: a callback to the number on file, or the manager’s own approval. Every time, whoever is calling.</p>
+    <div class="tiles t3">
       <div class="tile"><span class="tn">1</span><span class="tt">Spot the request</span><p>A reset, a new device or “turn off the code check” is the cue, whoever is asking.</p></div>
       <div class="tile"><span class="tn">2</span><span class="tt">Verify out of band</span><p>Call back on the number on file, or get the manager’s own approval.</p></div>
-      <div class="tile"><span class="tn">3</span><span class="tt">Keep it warm</span><p>Say it kindly so the genuine caller stays on side and the check feels routine.</p></div>
-      <div class="tile"><span class="tn">4</span><span class="tt">Hold under pressure</span><p>Keep the check when the clock, the queue and the combo all push back.</p></div>
+      <div class="tile"><span class="tn">3</span><span class="tt">Hold under pressure</span><p>Keep the check when the clock, the queue and a friendly voice all push back.</p></div>
     </div>
   </div>
   <svg class="deco mark" viewBox="0 0 300 195" style="width:260px;right:-2%;bottom:13%;opacity:.07"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 05 DARK PLAY · SLATE -->
-<section class="slide slide-slate" id="s05">
-  <div class="zone-a"><span class="slide-label">Dark Play</span>
-  <h2>The learner doesn’t know the security training has started.</h2></div>
-  <div class="zone-b">
-    <p class="lede">Richard Schechner calls it <strong>dark play</strong>: play in which some of the players don’t know they are playing. The Rush opens as a customer-service speed module at a fictional resort chain, scored on speed and warmth.</p>
-    <p class="lede">A learner who knows it is a security test is on guard. A learner chasing a combo is on shift. The hidden frame makes the time pressure and the helping reflex real, and the reveal turns them into the lesson.</p>
-    <div class="callout"><p><strong>No gotcha without a debrief.</strong> Every player gets a confession, a debrief and a second shift. The first thing the debrief says is that being fooled is fine: the call was built to get past people.</p></div>
+<!-- 05 COM-B · DARK -->
+<section class="slide slide-dark" id="s05">
+  <div class="zone-a"><span class="slide-label">Behavior Diagnosis</span>
+  <h2>Staff care about security. In the moment, they default to trust.</h2></div>
+  <div class="zone-b mid">
+    <div class="combwrap">
+      <svg class="wheel" viewBox="0 0 300 300" role="img" aria-label="COM-B wheel: Opportunity and practice ranked first, Capability and knowledge second, Motivation third">
+        <g stroke="#1A1F2B" stroke-width="4">
+          <path d="M28.76,220 A140,140 0 0 1 150,10 L150,80 A70,70 0 0 0 89.38,185 Z" fill="rgba(255,255,255,0.05)"/>
+          <path d="M271.24,220 A140,140 0 0 1 28.76,220 L89.38,185 A70,70 0 0 0 210.62,185 Z" fill="rgba(255,255,255,0.09)"/>
+          <path d="M150,10 A140,140 0 0 1 271.24,220 L210.62,185 A70,70 0 0 0 150,80 Z" fill="rgba(255,255,255,0.13)"/>
+        </g>
+        <path d="M152,12.5 A137.5,137.5 0 0 1 268.5,218.5 L211.5,186 A72,72 0 0 0 152,82 Z" fill="none" stroke="#E8521A" stroke-width="2"/>
+        <g font-family="DM Sans, sans-serif" fill="#F2EFE9" text-anchor="middle">
+          <text x="150" y="155" font-size="13" font-weight="600">Behavior</text>
+          <text x="232" y="100" font-size="12.5" font-weight="600">Opportunity</text>
+          <text x="232" y="116" font-size="10.5" fill="#9AA4B2">Practice · 1st</text>
+          <text x="150" y="252" font-size="12.5" font-weight="600">Capability</text>
+          <text x="150" y="268" font-size="10.5" fill="#9AA4B2">Knowledge · 2nd</text>
+          <text x="68" y="100" font-size="12.5" font-weight="600">Motivation</text>
+          <text x="68" y="116" font-size="10.5" fill="#9AA4B2">3rd</text>
+        </g>
+      </svg>
+      <div class="ranked">
+        <div><span class="tt">1 · Opportunity and practice</span><p>Staff never rehearse the check under real pressure, and the job rewards the fast “yes.”</p></div>
+        <div><span class="tt">2 · Capability and knowledge</span><p>Some staff don’t know what to look for. A reset request is the cue.</p></div>
+        <div><span class="tt">3 · Motivation</span><p>Already high. Nobody wants to cause a multimillion-dollar breach.</p></div>
+        <div class="callout"><p><strong>Hypothesis:</strong> practice is the dominant lever, knowledge second, motivation third. The first design challenge follows: an authentic moment of practice.</p></div>
+      </div>
+    </div>
+    <p class="cap">In this fictional scenario, these gaps stand in for what scoping and staff interviews would surface. COM-B: Michie, van Stralen and West, 2011.</p>
   </div>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 06 CORE LOOP · DARK -->
-<section class="slide slide-dark" id="s06">
+<!-- 06 DARK PLAY · SLATE -->
+<section class="slide slide-slate" id="s06">
+  <div class="zone-a"><span class="slide-label">Dark Play</span>
+  <h2>A learner who knows it’s a security test is on guard. A learner chasing a combo is on shift.</h2></div>
+  <div class="zone-b">
+    <p class="lede">Richard Schechner, a theatre director and one of the founders of performance studies, calls this <strong>dark play</strong>: play in which some of the players don’t know they are playing. The Rush opens as a customer-service speed module at Ridgeline, scored on speed and warmth.</p>
+    <p class="lede">The hidden frame makes the time pressure and the helping reflex real. The reveal turns them into the lesson.</p>
+    <div class="callout"><p><strong>No “gotcha” without a debrief.</strong> Every player gets a confession, a debrief and a second shift. The first thing the debrief says is that being fooled is fine: the call was built to get past people.</p></div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 07 LEVERS → MECHANICS · CHALK -->
+<section class="slide slide-chalk" id="s07">
+  <div class="zone-a"><span class="slide-label">Design Response</span>
+  <h2>Each lever gets its own mechanics, weighted by the hypothesis.</h2></div>
+  <div class="zone-b">
+    <table>
+      <thead><tr><th>Lever</th><th>What gets in the way</th><th>How the game answers it</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Opportunity and practice</td><td>No safe place to rehearse the check under real pressure</td><td>The shift itself: timer ring, queue lamps, score drain, an attack call never forced. Round 2 rehearses the warm callback on the same clock.</td></tr>
+        <tr><td>2 · Capability and knowledge</td><td>Not knowing what to look for</td><td>Spot the difference shows suspicion can’t help. Quick sort teaches the cue: the request type. Scripted replies give the words.</td></tr>
+        <tr><td>3 · Motivation</td><td>Trust wins in the moment</td><td>Consequences the learner sees: the takeover, colleagues’ faces. A no-shame debrief and a reason to replay.</td></tr>
+        <tr><td>Outside the game</td><td>Handle-time targets, tools that allow skipping</td><td>Recommend excluding verification from handle time and requiring it before a reset unlocks.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 08 CORE LOOP · DARK -->
+<section class="slide slide-dark" id="sloop">
   <div class="zone-a"><span class="slide-label">Core Loop</span>
   <h2>Every call ends in one choice, made against the clock.</h2></div>
   <div class="zone-b mid">
@@ -230,8 +297,8 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 07 IN PLAY · DARK -->
-<section class="slide slide-dark" id="s07">
+<!-- 09 IN PLAY · DARK -->
+<section class="slide slide-dark" id="s09">
   <div class="zone-a"><span class="slide-label">In Play</span>
   <h2>The attack call sounds like every other call.</h2></div>
   <div class="zone-b mid">
@@ -254,10 +321,27 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 08 REVEAL · DARK -->
-<section class="slide slide-dark" id="s08">
+<!-- 10 GAME ARCHITECTURE · SLATE -->
+<section class="slide slide-slate" id="s10">
+  <div class="zone-a"><span class="slide-label">Game Architecture</span>
+  <h2>Six systems carry the pressure, the stakes and the reason to come back.</h2></div>
+  <div class="zone-b">
+    <div class="tiles t3 six">
+      <div class="tile"><span class="tt">A mentor and a rival</span><p>Dana, the helpline lead, models the warm check and coaches in the moment. Marco sets the score to beat.</p></div>
+      <div class="tile"><span class="tt">Points and a leaderboard</span><p>Speed, warmth and combos feed a team board, so there is something to win.</p></div>
+      <div class="tile"><span class="tt">Time pressure you can hear</span><p>Ringing lines, a draining timer, queue lamps and rising music simulate a busy shift.</p></div>
+      <div class="tile"><span class="tt">Consequences you watch</span><p>Learners see the hack unfold, and colleagues’ faces fall or light up with each answer.</p></div>
+      <div class="tile"><span class="tt">Practice before pressure</span><p>4 coached calls, including a forced hold, before the clock counts.</p></div>
+      <div class="tile"><span class="tt">A reason to replay</span><p>“Now you know the game you’re playing.” After the debrief, an intruder takes the top of the board.</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 11 REVEAL · DARK -->
+<section class="slide slide-dark" id="s11">
   <div class="zone-a"><span class="slide-label">The Reveal</span>
-  <h2>One unchecked reset hands over all 60 properties.</h2></div>
+  <h2>One unchecked MFA reset hands over all 60 properties.</h2></div>
   <div class="zone-b mid">
     <div class="pair">
       <div><div class="frame"><img src="shots/takeover-ransom.jpg" alt="A ransom note over the resort lobby: Ridgeline Resorts, your network is encrypted"></div>
@@ -269,24 +353,25 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 09 DEBRIEF · SLATE -->
-<section class="slide slide-slate" id="s09">
+<!-- 12 DEBRIEF SCAFFOLDING · SLATE -->
+<section class="slide slide-slate" id="s12">
   <div class="zone-a"><span class="slide-label">The Debrief</span>
-  <h2>The debrief is four things to do.</h2></div>
+  <h2>The debrief builds from safety to knowledge to practice.</h2></div>
   <div class="zone-b">
     <div class="phases">
-      <div class="phase"><span class="tn">01</span><span class="tt">What happened</span><p>Replays the call, defines MFA in one line, and says plainly that nobody gets in trouble for being fooled.</p></div>
-      <div class="phase"><span class="tn">02</span><span class="tt">Spot the difference</span><p>Two transcripts of the same call: one real, one the attack. The player hunts for the giveaway.</p></div>
-      <div class="phase"><span class="tn">03</span><span class="tt">Quick sort</span><p>Callers flash up for 7 seconds each. Sort them by request: answer now, or verify first.</p></div>
-      <div class="phase"><span class="tn">04</span><span class="tt">The habit</span><p>A second shift. Same clock, same drain. Now the warm callback is what pays.</p></div>
+      <div class="phase"><span class="tn">01</span><span class="tt">What happened</span><p>Replays the call, defines MFA in one line, and says nobody gets in trouble for being fooled.</p><p class="why"><strong>Why first:</strong> a learner who feels judged stops learning.</p><span class="builds">Builds motivation</span></div>
+      <div class="phase"><span class="tn">02</span><span class="tt">Spot the difference</span><p>Two transcripts of the same call, one real and one the attack. There is nothing to find.</p><p class="why"><strong>Why second:</strong> it retires “I’d know an attacker” and makes room for a new rule.</p><span class="builds">Builds motivation</span></div>
+      <div class="phase"><span class="tn">03</span><span class="tt">Quick sort</span><p>Callers flash up for 7 seconds each. Sort them by request: answer now, or verify first.</p><p class="why"><strong>Why third:</strong> it hands over the rule: the request type is the cue.</p><span class="builds">Builds capability</span></div>
+      <div class="phase"><span class="tn">04</span><span class="tt">The habit</span><p>A second shift. Same clock, same drain. Now the warm callback is what pays.</p><p class="why"><strong>Why last:</strong> the rule gets rehearsed under the pressure where it failed.</p><span class="builds">Builds practice</span></div>
     </div>
-    <p class="cap">Each step is something the player does. The longest stretch of reading is a single line from Dana, the helpline lead.</p>
+    <div class="ramp"><span>Feel safe</span><i></i><span>Drop the old belief</span><i></i><span>Learn the cue</span><i></i><span>Rehearse the habit</span></div>
+    <p class="cap">The order runs up the hypothesis and finishes on the dominant lever. Every step is something the player does.</p>
   </div>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 10 SPOT · DARK -->
-<section class="slide slide-dark" id="s10">
+<!-- 13 SPOT · DARK -->
+<section class="slide slide-dark" id="s13">
   <div class="zone-a"><span class="slide-label">Spot the Difference</span>
   <h2>There is nothing to find until the callback.</h2></div>
   <div class="zone-b mid">
@@ -307,45 +392,8 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 11 SCORING · SLATE -->
-<section class="slide slide-slate" id="s11">
-  <div class="zone-a"><span class="slide-label">Feedback &amp; Scoring</span>
-  <h2>The same choices score differently once the frame drops.</h2></div>
-  <div class="zone-b">
-    <table>
-      <thead><tr><th>Choice</th><th>Round 1 · the speed game</th><th>Round 2 · the habit</th></tr></thead>
-      <tbody>
-        <tr><td>Fast, friendly answer</td><td>Full points, the combo grows</td><td>Full points, the combo grows</td></tr>
-        <tr><td>Verify warmly</td><td>A quarter of the points, the combo breaks</td><td>+1,000 when the reset goes through, the combo holds</td></tr>
-        <tr><td>Verify curtly</td><td>A quarter of the points, the combo breaks</td><td>+1,000, the combo breaks</td></tr>
-        <tr><td>Hold when no check is needed</td><td>Slow, the combo breaks</td><td>Slow, the combo breaks</td></tr>
-        <tr><td>Reset without checking</td><td>Full points, and the attacker gets in</td><td>−1,500, the combo breaks</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
-</section>
-
-<!-- 12 BEHAVIOR MODEL · CHALK -->
-<section class="slide slide-chalk" id="s12">
-  <div class="zone-a"><span class="slide-label">Behavior Model</span>
-  <h2>Each pressure in the game answers a COM-B barrier.</h2></div>
-  <div class="zone-b">
-    <table>
-      <thead><tr><th>Barrier</th><th>What gets in the way</th><th>Where the game works on it</th></tr></thead>
-      <tbody>
-        <tr><td>Capability</td><td>No words for saying no gracefully</td><td>Warm and curt versions of every check. Only warm keeps the combo in round 2.</td></tr>
-        <tr><td>Automatic motivation</td><td>Urgency and the helping reflex</td><td>Timer ring, score drain, rising pace, queue lamps, executive pressure.</td></tr>
-        <tr><td>Reflective motivation</td><td>“I’d know an attacker”</td><td>The takeover, the confession, and the spot-the-difference with no difference.</td></tr>
-        <tr><td>Opportunity</td><td>Handle-time targets, tools that allow skipping</td><td>Outside the game. Recommend excluding verification from handle time and requiring it before a reset unlocks.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
-</section>
-
-<!-- 13 DECISIONS · SLATE -->
-<section class="slide slide-slate" id="s13">
+<!-- 14 DECISIONS · SLATE -->
+<section class="slide slide-slate" id="s14">
   <div class="zone-a"><span class="slide-label">Design Decisions</span>
   <h2>Four choices keep the lesson about the habit.</h2></div>
   <div class="zone-b">
@@ -359,31 +407,50 @@ aside.notes{display:none}
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 14 NEXT · SLATE -->
-<section class="slide slide-slate" id="s14">
-  <div class="zone-a"><span class="slide-label">What Comes Next</span>
-  <h2>Success shows up on real reset tickets.</h2></div>
+<!-- 15 MEASUREMENT PLAN · SLATE -->
+<section class="slide slide-slate" id="s15">
+  <div class="zone-a"><span class="slide-label">Measurement Plan</span>
+  <h2>In a rollout, success would show up on real reset tickets.</h2></div>
   <div class="zone-b">
+    <p class="lede">The Rush is a prototype and has not been rolled out. These are the measures I would propose, each taken before launch as a baseline and again after.</p>
     <div class="tiles t3">
-      <div class="tile"><span class="tt">Verification rate</span><p>Share of real reset tickets with an out-of-band check. Illustrative goal: about 30% to over 95%.</p></div>
-      <div class="tile"><span class="tt">Red-team calls</span><p>Pass rate on simulated attack calls, and zero takeovers through help desk resets.</p></div>
-      <div class="tile"><span class="tt">Genuine callers</span><p>Satisfaction held flat, so the check costs nothing in service quality.</p></div>
+      <div class="tile"><span class="tt">Verification rate</span><p>Share of real reset tickets with an out-of-band check on record.</p></div>
+      <div class="tile"><span class="tt">Red-team calls</span><p>Pass rate on simulated attack calls to the helpline.</p></div>
+      <div class="tile"><span class="tt">Genuine callers</span><p>Caller satisfaction, to confirm the check costs nothing in service.</p></div>
     </div>
-    <div class="callout"><p><strong>Next build:</strong> short debrief moments framed inside the world, such as a call review with Dana, in place of quiz-style checks.</p></div>
-    <p class="cap">Targets are illustrative. Score made with Suno. Sound effects are CC0 recordings from Freesound by kyles, Masgame, yottasounds, knufds and Komponist.</p>
+    <p class="cap">Score made with Suno. Sound effects are CC0 recordings from Freesound by kyles, Masgame, yottasounds, knufds and Komponist.</p>
   </div>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
-<!-- 15 CLOSE · CHALK -->
-<section class="slide slide-chalk" id="s15">
+<!-- 16 CLOSE · CHALK -->
+<section class="slide slide-chalk" id="s16">
   <div class="hero">
     <div class="ember-bar"></div>
-    <div class="tagline">Deliberate by design.</div>
-    <div class="who">Jon Fitts · Founder, Cairn Digital Studio</div>
+    <div class="tagline">Thank you.</div>
+    <div class="who">Jon Fitts</div>
     <p class="cap"><a href="mailto:jonathan.fitts@gmail.com">jonathan.fitts@gmail.com</a> &nbsp;·&nbsp; Play The Rush at <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">fittsjk.github.io/the-rush</a></p>
   </div>
   <svg class="deco mark" viewBox="0 0 300 195" style="width:340px;right:5%;bottom:14%;opacity:.12"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 17 APPENDIX · SLATE -->
+<section class="slide slide-slate" id="s17">
+  <div class="zone-a"><span class="slide-label">Appendix · Scoring</span>
+  <h2>The same choices score differently once the frame drops.</h2></div>
+  <div class="zone-b">
+    <table>
+      <thead><tr><th>Choice</th><th>Round 1 · the speed game</th><th>Round 2 · the habit</th></tr></thead>
+      <tbody>
+        <tr><td>Fast, friendly answer</td><td>Full points, the combo grows</td><td>Full points, the combo grows</td></tr>
+        <tr><td>Verify warmly</td><td>A quarter of the points, the combo breaks</td><td>+1,000 when the reset goes through, the combo holds</td></tr>
+        <tr><td>Verify curtly</td><td>A quarter of the points, the combo breaks</td><td>+1,000, the combo breaks</td></tr>
+        <tr><td>Hold when no check is needed</td><td>Slow, the combo breaks</td><td>Slow, the combo breaks</td></tr>
+        <tr><td>Reset without checking</td><td>Full points, and the attacker gets in</td><td>−1,500, the combo breaks</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
 </section>
 
@@ -411,7 +478,7 @@ function show(i){
   slides.forEach((s, k) => s.classList.toggle('active', k === cur));
   document.getElementById('pos').textContent = pad(cur + 1) + ' / ' + pad(slides.length);
   history.replaceState(null, '', '#' + (cur + 1));
-  if(slides[cur].id === 's06') requestAnimationFrame(drawLoop);
+  if(slides[cur].id === 'sloop') requestAnimationFrame(drawLoop);
 }
 document.addEventListener('keydown', e => {
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); show(cur + 1); }
@@ -425,7 +492,7 @@ document.getElementById('next').onclick = () => show(cur + 1);
 /* loop connectors: straight arrows between nodes, plus a right-angle return from the last node to the first */
 function drawLoop(){
   const svg = document.getElementById('loopLines'), box = svg.getBoundingClientRect();
-  const nodes = [...document.querySelectorAll('#s06 .node')].map(n => { const r = n.getBoundingClientRect(); return {l:r.left-box.left, r:r.right-box.left, t:r.top-box.top, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left}; });
+  const nodes = [...document.querySelectorAll('#sloop .node')].map(n => { const r = n.getBoundingClientRect(); return {l:r.left-box.left, r:r.right-box.left, t:r.top-box.top, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left}; });
   if(!nodes.length || !box.width) return;
   const stroke = 'rgba(242,239,233,.3)', mid = (nodes[0].t + nodes[0].b) / 2, a = 6;
   const head = (x, y, dir) => dir === 'r' ? `M${x-a},${y-a} L${x},${y} L${x-a},${y+a}` : `M${x-a},${y+a} L${x},${y} L${x+a},${y+a}`;
@@ -435,8 +502,8 @@ function drawLoop(){
   d += `M${last.cx},${last.b + 4} L${last.cx},${low} L${first.cx},${low} L${first.cx},${first.b + 4} ` + head(first.cx, first.b + 4, 'u');
   svg.innerHTML = `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
 }
-addEventListener('resize', () => { if(slides[cur].id === 's06') drawLoop(); });
-document.fonts && document.fonts.ready.then(() => { if(slides[cur].id === 's06') drawLoop(); });
+addEventListener('resize', () => { if(slides[cur].id === 'sloop') drawLoop(); });
+document.fonts && document.fonts.ready.then(() => { if(slides[cur].id === 'sloop') drawLoop(); });
 show(cur);
 </script>
 </body>
