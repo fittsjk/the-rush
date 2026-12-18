@@ -1772,7 +1772,7 @@ function report(){
     : ['agent', 'You stopped the attacker. But '+(3-ver)+' reset'+(3-ver===1?'':'s')+' went through unverified. On another morning, that’s the one.']);
   if(G.h2h) L.push(rank < foeRank ? ['agent', FOE+' is off the top of the board. For today.'] : ['agentserious', FOE+' is still ahead of you. Every reset you skip pays them.']);
   else L.push(rank === 1 ? ['agent', 'And look who’s wearing the crown now. Marco will recover.'] : ['agent', 'Marco’s still on top. Verified resets are where the big points are.']);
-  L.push(['agentserious', '**None of this is made up.** In 2023, attackers talked their way past the IT help desk at **MGM Resorts**. The attack cost MGM about **$100 million**.'],
+  L.push(['agentserious', 'Ridgeline is made up. **The attacks aren’t.** In 2023, attackers talked their way past the IT help desk at **MGM Resorts**. The attack cost MGM about **$100 million**.'],
          ['agentserious', 'In 2025, attackers fooled help desks into resetting passwords at **Marks & Spencer**. M&S put its loss at about **£300 million** in profit.'],
          ['agent', 'Both started with a phone call like the ones you just took. **A thirty-second callback is how you stop the next one.**']);
   dlines(L).then(ok => {
