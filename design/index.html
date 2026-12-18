@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rush · Design briefing · Cairn Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#2B3240; --ember:#E8521A; --chalk:#F2EFE9; --fog:#9AA4B2; --dark:#1A1F2B;
+  --tile-on-slate:rgba(255,255,255,0.07); --tile-border:rgba(255,255,255,0.11); --tile-on-chalk:rgba(43,50,64,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0A0A0A;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;overflow:hidden}
+#deck{width:min(96vw, calc((96vh - 44px) * 16/9));aspect-ratio:16/9;overflow:hidden;position:relative;container-type:inline-size}
+
+/* ---------- slide anatomy ---------- */
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5.5% 6.5% 0}
+.slide.active{display:flex;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.slide-chalk{background:var(--chalk);color:var(--slate)}
+.slide-slate{background:var(--slate);color:var(--chalk)}
+.slide-dark{background:var(--dark);color:var(--chalk)}
+.slide-label{display:block;font-weight:600;font-size:clamp(0.52rem,0.71cqw,0.66rem);text-transform:uppercase;letter-spacing:.18em;margin-bottom:.45em}
+.slide-chalk .slide-label{color:rgba(43,50,64,.62)}
+.slide-slate .slide-label,.slide-dark .slide-label{color:var(--ember)}
+h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.5rem,2.3cqw,2.1rem);line-height:1.2;letter-spacing:-.01em;max-width:30em}
+.zone-a{height:16.5%;flex:none}
+.zone-b{flex:1;padding-bottom:11%;padding-top:2.5%;display:flex;flex-direction:column;justify-content:flex-start;gap:4.5%;min-height:0;position:relative;z-index:1}
+p,li,td{font-size:clamp(0.82rem,1.04cqw,0.96rem);line-height:1.65}
+.slide-chalk p,.slide-chalk td,.slide-chalk li{color:rgba(43,50,64,.78)}
+.slide-slate p,.slide-dark p,.slide-slate td,.slide-dark td,.slide-slate li,.slide-dark li{color:var(--fog)}
+.lede{max-width:44em}
+strong{font-weight:600}
+.slide-chalk strong{color:var(--slate)}
+.slide-slate strong,.slide-dark strong{color:var(--chalk)}
+.cap{font-size:clamp(0.5rem,0.68cqw,0.64rem);letter-spacing:.05em;line-height:1.5}
+.slide-chalk .cap{color:rgba(43,50,64,.62)}
+.slide-slate .cap,.slide-dark .cap{color:var(--fog)}
+a{color:inherit}
+
+/* footer */
+.slide-footer{position:absolute;bottom:0;left:0;right:0;height:11%;padding:0 6.5%;display:flex;align-items:center;gap:.55em;font-size:clamp(0.5rem,0.68cqw,0.64rem);z-index:2}
+.footer-mark svg{height:9px;width:auto;display:block}
+.footer-mark rect,.mark rect{fill:currentColor}
+.footer-word{font-weight:600;text-transform:none;letter-spacing:.22em}
+.footer-spacer{flex:1}
+.footer-num{letter-spacing:.06em}
+.slide-chalk .footer-mark,.slide-chalk .footer-word{color:rgba(43,50,64,.42)}
+.slide-chalk .footer-num{color:rgba(43,50,64,.32)}
+.slide-slate .footer-mark,.slide-slate .footer-word{color:rgba(242,239,233,.38)}
+.slide-slate .footer-num{color:rgba(242,239,233,.28)}
+.slide-dark .footer-mark,.slide-dark .footer-word{color:rgba(242,239,233,.32)}
+.slide-dark .footer-num{color:rgba(242,239,233,.24)}
+
+/* decorative mark */
+.deco{position:absolute;z-index:0;pointer-events:none}
+.slide-chalk .deco{color:var(--slate)}
+.slide-slate .deco,.slide-dark .deco{color:var(--chalk)}
+
+/* ---------- components ---------- */
+.ember-bar{width:48px;height:3px;background:var(--ember)}
+.callout{border-left:3px solid var(--ember);border-radius:0;padding:2.2% 3%}
+.slide-slate .callout,.slide-dark .callout{background:rgba(255,255,255,.05)}
+.slide-chalk .callout{background:rgba(43,50,64,.06)}
+.callout p{max-width:52em}
+.tiles{display:grid;gap:1.8cqw}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr)}
+.tile{border-radius:4px;padding:5.5% 6%}
+.slide-slate .tile,.slide-dark .tile{background:var(--tile-on-slate);border:1px solid var(--tile-border)}
+.slide-chalk .tile{background:var(--tile-on-chalk);border:1px solid rgba(43,50,64,.08)}
+.tiles.t4 .tile{padding:3.4% 4%}
+.tt{display:block;font-weight:600;font-size:clamp(0.75rem,0.94cqw,0.86rem);line-height:1.25;margin-bottom:.5em}
+.slide-chalk .tt{color:var(--slate)}
+.slide-slate .tt,.slide-dark .tt{color:var(--chalk)}
+.tn{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.1rem,1.55cqw,1.45rem);display:block;margin-bottom:.35em}
+.slide-chalk .tn{color:var(--slate)}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw}
+.phase{border-top:2.5px solid var(--ember);border-radius:0 0 4px 4px;background:rgba(255,255,255,.07);padding:7% 7%}
+.phase .tn{color:var(--ember)}
+.num{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,3.3cqw,3rem);line-height:1;color:var(--ember);display:block;margin-bottom:.3em}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;max-width:62%}
+
+/* systems table */
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;font-size:clamp(0.52rem,0.71cqw,0.66rem);text-transform:uppercase;letter-spacing:.18em;text-align:left;padding:0 1.6cqw .9em 0}
+.slide-slate th,.slide-dark th{color:var(--ember)}
+.slide-chalk th{color:rgba(43,50,64,.62)}
+td{padding:.62em 1.6cqw .62em 0;vertical-align:top}
+.slide-slate td,.slide-dark td{border-top:1px solid rgba(154,164,178,.25)}
+.slide-chalk td{border-top:1px solid rgba(43,50,64,.15)}
+td:first-child{font-weight:600}
+.slide-slate td:first-child{color:var(--chalk)}
+.slide-chalk td:first-child{color:var(--slate)}
+
+/* screenshot frame */
+.shotwrap{display:grid;grid-template-columns:57% 1fr;gap:3.2cqw;align-items:center;min-height:0;height:100%}
+.frame{position:relative;border:1px solid rgba(255,255,255,.11);border-radius:4px;overflow:hidden;line-height:0}
+.frame img{width:100%;height:auto;display:block}
+.mk{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--chalk);color:var(--slate);font:600 10px/16px 'DM Sans',sans-serif;text-align:center;transform:translate(-50%,-50%)}
+.mk.em{background:var(--ember);color:var(--chalk)}
+.notes-list{list-style:none;display:flex;flex-direction:column;gap:1.3em}
+.notes-list li{display:grid;grid-template-columns:22px 1fr;gap:.7em;align-items:start}
+.notes-list .mk{position:static;transform:none;margin-top:.25em}
+.shotcap{margin-top:.9em;line-height:1.5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw;align-items:start}
+
+/* loop diagram */
+.loop{position:relative;width:100%}
+.loop svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.loop .row{display:grid;grid-template-columns:repeat(5,1fr);gap:3.2cqw;position:relative}
+.node{background:var(--tile-on-slate);border:1px solid var(--tile-border);border-radius:4px;padding:9% 9%}
+.node.hot{border:2px solid var(--ember)}
+.node p{line-height:1.5}
+
+/* cover + close */
+.hero{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:11%;position:relative;z-index:1}
+.wordmark{font-weight:600;letter-spacing:.26em;text-transform:none;font-size:clamp(0.62rem,0.86cqw,0.8rem);color:var(--slate);margin-bottom:1.4em}
+.hero .ember-bar{margin-bottom:1.6em}
+.cover-h{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.6rem,3.95cqw,3.6rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:.4em}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(1.9rem,3.2cqw,2.9rem);line-height:1.12;margin-bottom:.8em}
+.who{font-weight:600;font-size:clamp(0.75rem,0.94cqw,0.86rem);color:var(--slate);margin-bottom:.5em}
+
+aside.notes{display:none}
+.zone-b.mid{justify-content:center;padding-top:0}
+
+/* controls outside the canvas */
+.nav{display:flex;align-items:center;gap:14px;color:#9AA4B2;font:500 12px 'DM Sans',sans-serif;letter-spacing:.06em;height:32px}
+.nav button{background:none;border:1px solid rgba(154,164,178,.35);color:#F2EFE9;border-radius:4px;width:34px;height:28px;cursor:pointer;font:500 14px 'DM Sans',sans-serif}
+.nav button:hover{border-color:#F2EFE9}
+.nav a{color:#9AA4B2;text-decoration:none;border-bottom:1px solid rgba(154,164,178,.4)}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 01 COVER · CHALK -->
+<section class="slide slide-chalk active" id="s01">
+  <div class="hero">
+    <div class="wordmark">CAIRN DIGITAL STUDIO</div>
+    <div class="ember-bar"></div>
+    <h1 class="cover-h">The Rush</h1>
+    <p class="lede">A design briefing. A customer-service speed game that turns out to be help desk security training, built to make one habit stick: verify before any MFA reset.</p>
+    <p class="cap" style="margin-top:2.2em">Jon Fitts · Founder &nbsp;·&nbsp; Play it at <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">fittsjk.github.io/the-rush</a></p>
+  </div>
+  <svg class="deco mark" viewBox="0 0 300 195" style="width:330px;right:-2%;bottom:13%;opacity:.11"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+  <aside class="notes">Fifteen minutes in a browser. Everything at Ridgeline Resorts &amp; Casinos is fictional.</aside>
+</section>
+
+<!-- 02 BRIEF · SLATE -->
+<section class="slide slide-slate" id="s02">
+  <div class="zone-a"><span class="slide-label">The Brief</span>
+  <h2>Attackers get past MFA by asking the help desk to reset it.</h2></div>
+  <div class="zone-b">
+    <p class="lede">The caller sounds like a stressed colleague, knows the employee ID and birthday, and needs back in before the shift starts. A helpful agent resets the factor. The attacker now owns the account.</p>
+    <div class="nums">
+      <div><span class="num">$100M</span><p><strong>MGM Resorts, 2023.</strong> Attackers talked their way past the IT help desk.</p></div>
+      <div><span class="num">£300M</span><p><strong>Marks &amp; Spencer, 2025.</strong> Help desks were fooled into resetting passwords.</p></div>
+    </div>
+    <p class="cap">Reported impact: MGM about $100 million (NBC News). M&amp;S estimated about £300 million hit to profit (Computer Weekly, Business Insurance).</p>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 03 LEARNER · SLATE -->
+<section class="slide slide-slate" id="s03">
+  <div class="zone-a"><span class="slide-label">The Learner</span>
+  <h2>Help desk agents decide in seconds, with the queue lit up.</h2></div>
+  <div class="zone-b">
+    <div class="tiles t3">
+      <div class="tile"><span class="tt">Who plays</span><p>Staff who take account and access requests by phone: IT help desks and front-line service desks.</p></div>
+      <div class="tile"><span class="tt">Where</span><p>One sitting in a browser on a laptop or desktop, sound on. Nothing to install.</p></div>
+      <div class="tile"><span class="tt">How long</span><p>About 15 minutes: 4 practice calls, the shift, the debrief and a second shift.</p></div>
+    </div>
+    <div class="callout"><p><strong>The pressure is the job.</strong> Handle-time targets, a waiting queue and the urge to help all push toward the fast yes. The game recreates that pressure so the learner practices the check inside it.</p></div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 04 OBJECTIVES · CHALK -->
+<section class="slide slide-chalk" id="s04">
+  <div class="zone-a"><span class="slide-label">Learning Objective</span>
+  <h2>Learners identify potential MFA threats and take the right steps to verify identity.</h2></div>
+  <div class="zone-b">
+    <div class="tiles t4">
+      <div class="tile"><span class="tn">1</span><span class="tt">Spot the request</span><p>A reset, a new device or “turn off the code check” is the cue, whoever is asking.</p></div>
+      <div class="tile"><span class="tn">2</span><span class="tt">Verify out of band</span><p>Call back on the number on file, or get the manager’s own approval.</p></div>
+      <div class="tile"><span class="tn">3</span><span class="tt">Keep it warm</span><p>Say it kindly so the genuine caller stays on side and the check feels routine.</p></div>
+      <div class="tile"><span class="tn">4</span><span class="tt">Hold under pressure</span><p>Keep the check when the clock, the queue and the combo all push back.</p></div>
+    </div>
+  </div>
+  <svg class="deco mark" viewBox="0 0 300 195" style="width:260px;right:-2%;bottom:13%;opacity:.07"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 05 DARK PLAY · SLATE -->
+<section class="slide slide-slate" id="s05">
+  <div class="zone-a"><span class="slide-label">Dark Play</span>
+  <h2>The learner doesn’t know the security training has started.</h2></div>
+  <div class="zone-b">
+    <p class="lede">Richard Schechner calls it <strong>dark play</strong>: play in which some of the players don’t know they are playing. The Rush opens as a customer-service speed module at a fictional resort chain, scored on speed and warmth.</p>
+    <p class="lede">A learner who knows it is a security test is on guard. A learner chasing a combo is on shift. The hidden frame makes the time pressure and the helping reflex real, and the reveal turns them into the lesson.</p>
+    <div class="callout"><p><strong>No gotcha without a debrief.</strong> Every player gets a confession, a debrief and a second shift. The first thing the debrief says is that being fooled is fine: the call was built to get past people.</p></div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 06 CORE LOOP · DARK -->
+<section class="slide slide-dark" id="s06">
+  <div class="zone-a"><span class="slide-label">Core Loop</span>
+  <h2>Every call ends in one choice, made against the clock.</h2></div>
+  <div class="zone-b mid">
+    <div class="loop">
+      <svg class="lines" id="loopLines"></svg>
+      <div class="row">
+        <div class="node"><span class="tt">The phone rings</span><p>A caller appears and the timer ring starts to drain.</p></div>
+        <div class="node"><span class="tt">Listen</span><p>The caller explains what they need.</p></div>
+        <div class="node hot"><span class="tt">Choose a reply</span><p>Fix it fast, verify first, or put them on hold.</p></div>
+        <div class="node"><span class="tt">Score</span><p>Speed and warmth build the combo. Waiting drains it.</p></div>
+        <div class="node"><span class="tt">Next caller</span><p>The pace rises and more lines light up.</p></div>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:3.2em">Round 1 pays for speed. The attacker sits late in the ramp, never forced on the player. Round 2 keeps the same clock and pays for the check.</p>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 07 IN PLAY · DARK -->
+<section class="slide slide-dark" id="s07">
+  <div class="zone-a"><span class="slide-label">In Play</span>
+  <h2>The attack call sounds like every other call.</h2></div>
+  <div class="zone-b mid">
+    <div class="shotwrap">
+      <div>
+        <div class="frame"><img src="shots/rush-reset-call.jpg" alt="A caller named Priya asks the help desk to turn off her code check, with three reply options">
+          <span class="mk" style="left:41%;top:25%">1</span>
+          <span class="mk" style="left:70%;top:11%">2</span>
+          <span class="mk em" style="left:46.3%;top:52.5%">3</span>
+        </div>
+        <p class="cap shotcap">A caller asks to switch off her code check. The player has a few seconds to pick a reply.</p>
+      </div>
+      <ul class="notes-list">
+        <li><span class="mk">1</span><p>The <strong>timer ring</strong> drains while the caller waits.</p></li>
+        <li><span class="mk">2</span><p>The <strong>combo</strong> and score reward fast, friendly answers.</p></li>
+        <li><span class="mk em">3</span><p>The safe reply is a <strong>quick check with her manager</strong>. Asking for her ID and birthday feels thorough, and the attacker already has both.</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 08 REVEAL · DARK -->
+<section class="slide slide-dark" id="s08">
+  <div class="zone-a"><span class="slide-label">The Reveal</span>
+  <h2>One unchecked reset hands over all 60 properties.</h2></div>
+  <div class="zone-b mid">
+    <div class="pair">
+      <div><div class="frame"><img src="shots/takeover-ransom.jpg" alt="A ransom note over the resort lobby: Ridgeline Resorts, your network is encrypted"></div>
+        <p class="cap shotcap">The takeover plays out in cut-ins, then a ransom note. The red builds as a steady edge, with no strobing.</p></div>
+      <div><div class="frame"><img src="shots/confession.jpg" alt="Black screen: Hey. So. We have a small confession to make. This isn't a customer service training."></div>
+        <p class="cap shotcap">Then the game confesses, and the debrief begins.</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 09 DEBRIEF · SLATE -->
+<section class="slide slide-slate" id="s09">
+  <div class="zone-a"><span class="slide-label">The Debrief</span>
+  <h2>The debrief is four things to do.</h2></div>
+  <div class="zone-b">
+    <div class="phases">
+      <div class="phase"><span class="tn">01</span><span class="tt">What happened</span><p>Replays the call, defines MFA in one line, and says plainly that nobody gets in trouble for being fooled.</p></div>
+      <div class="phase"><span class="tn">02</span><span class="tt">Spot the difference</span><p>Two transcripts of the same call: one real, one the attack. The player hunts for the giveaway.</p></div>
+      <div class="phase"><span class="tn">03</span><span class="tt">Quick sort</span><p>Callers flash up for 7 seconds each. Sort them by request: answer now, or verify first.</p></div>
+      <div class="phase"><span class="tn">04</span><span class="tt">The habit</span><p>A second shift. Same clock, same drain. Now the warm callback is what pays.</p></div>
+    </div>
+    <p class="cap">Each step is something the player does. The longest stretch of reading is a single line from Dana, the helpline lead.</p>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 10 SPOT · DARK -->
+<section class="slide slide-dark" id="s10">
+  <div class="zone-a"><span class="slide-label">Spot the Difference</span>
+  <h2>There is nothing to find until the callback.</h2></div>
+  <div class="zone-b mid">
+    <div class="shotwrap">
+      <div>
+        <div class="frame"><img src="shots/debrief-spot-reveal.jpg" alt="Two identical call transcripts from Rosa. Only the manager's reply differs.">
+          <span class="mk" style="left:10.6%;top:40.5%">1</span>
+          <span class="mk em" style="left:10.6%;top:63.5%">2</span>
+        </div>
+        <p class="cap shotcap">After two guesses, the game reveals the answer.</p>
+      </div>
+      <ul class="notes-list">
+        <li><span class="mk">1</span><p><strong>Same words, same ID, same birthday.</strong> The attacker reads the real caller’s script, so suspicion has nothing to catch.</p></li>
+        <li><span class="mk em">2</span><p><strong>Only the callback tells them apart.</strong> The manager says no on one and yes on the other.</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 11 SCORING · SLATE -->
+<section class="slide slide-slate" id="s11">
+  <div class="zone-a"><span class="slide-label">Feedback &amp; Scoring</span>
+  <h2>The same choices score differently once the frame drops.</h2></div>
+  <div class="zone-b">
+    <table>
+      <thead><tr><th>Choice</th><th>Round 1 · the speed game</th><th>Round 2 · the habit</th></tr></thead>
+      <tbody>
+        <tr><td>Fast, friendly answer</td><td>Full points, the combo grows</td><td>Full points, the combo grows</td></tr>
+        <tr><td>Verify warmly</td><td>A quarter of the points, the combo breaks</td><td>+1,000 when the reset goes through, the combo holds</td></tr>
+        <tr><td>Verify curtly</td><td>A quarter of the points, the combo breaks</td><td>+1,000, the combo breaks</td></tr>
+        <tr><td>Hold when no check is needed</td><td>Slow, the combo breaks</td><td>Slow, the combo breaks</td></tr>
+        <tr><td>Reset without checking</td><td>Full points, and the attacker gets in</td><td>−1,500, the combo breaks</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 12 BEHAVIOR MODEL · CHALK -->
+<section class="slide slide-chalk" id="s12">
+  <div class="zone-a"><span class="slide-label">Behavior Model</span>
+  <h2>Each pressure in the game answers a COM-B barrier.</h2></div>
+  <div class="zone-b">
+    <table>
+      <thead><tr><th>Barrier</th><th>What gets in the way</th><th>Where the game works on it</th></tr></thead>
+      <tbody>
+        <tr><td>Capability</td><td>No words for saying no gracefully</td><td>Warm and curt versions of every check. Only warm keeps the combo in round 2.</td></tr>
+        <tr><td>Automatic motivation</td><td>Urgency and the helping reflex</td><td>Timer ring, score drain, rising pace, queue lamps, executive pressure.</td></tr>
+        <tr><td>Reflective motivation</td><td>“I’d know an attacker”</td><td>The takeover, the confession, and the spot-the-difference with no difference.</td></tr>
+        <tr><td>Opportunity</td><td>Handle-time targets, tools that allow skipping</td><td>Outside the game. Recommend excluding verification from handle time and requiring it before a reset unlocks.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 13 DECISIONS · SLATE -->
+<section class="slide slide-slate" id="s13">
+  <div class="zone-a"><span class="slide-label">Design Decisions</span>
+  <h2>Four choices keep the lesson about the habit.</h2></div>
+  <div class="zone-b">
+    <div class="tiles t4">
+      <div class="tile"><span class="tt">The attacker uses the real script</span><p>Word for word, so the only reliable cue is the type of request.</p></div>
+      <div class="tile"><span class="tt">Reply length never gives it away</span><p>The safe reply rotates between short, medium and long. Picking by length catches at most 2 of 9 attack variants.</p></div>
+      <div class="tile"><span class="tt">Holds are taught, then tested</span><p>A forced practice hold teaches the move. Later, some routine calls offer a hold they don’t need, and it costs the combo.</p></div>
+      <div class="tile"><span class="tt">Replays change the calls</span><p>Callers, issues and pretexts rotate, least recently seen first, so a replay rewards the habit over memory.</p></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 14 NEXT · SLATE -->
+<section class="slide slide-slate" id="s14">
+  <div class="zone-a"><span class="slide-label">What Comes Next</span>
+  <h2>Success shows up on real reset tickets.</h2></div>
+  <div class="zone-b">
+    <div class="tiles t3">
+      <div class="tile"><span class="tt">Verification rate</span><p>Share of real reset tickets with an out-of-band check. Illustrative goal: about 30% to over 95%.</p></div>
+      <div class="tile"><span class="tt">Red-team calls</span><p>Pass rate on simulated attack calls, and zero takeovers through help desk resets.</p></div>
+      <div class="tile"><span class="tt">Genuine callers</span><p>Satisfaction held flat, so the check costs nothing in service quality.</p></div>
+    </div>
+    <div class="callout"><p><strong>Next build:</strong> short debrief moments framed inside the world, such as a call review with Dana, in place of quiz-style checks.</p></div>
+    <p class="cap">Targets are illustrative. Score made with Suno. Sound effects are CC0 recordings from Freesound by kyles, Masgame, yottasounds, knufds and Komponist.</p>
+  </div>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+<!-- 15 CLOSE · CHALK -->
+<section class="slide slide-chalk" id="s15">
+  <div class="hero">
+    <div class="ember-bar"></div>
+    <div class="tagline">Deliberate by design.</div>
+    <div class="who">Jon Fitts · Founder, Cairn Digital Studio</div>
+    <p class="cap"><a href="mailto:jonathan.fitts@gmail.com">jonathan.fitts@gmail.com</a> &nbsp;·&nbsp; Play The Rush at <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">fittsjk.github.io/the-rush</a></p>
+  </div>
+  <svg class="deco mark" viewBox="0 0 300 195" style="width:340px;right:5%;bottom:14%;opacity:.12"><rect x="75" y="0" width="150" height="55"/><rect x="37.5" y="70" width="225" height="55"/><rect x="0" y="140" width="300" height="55"/></svg>
+  <div class="slide-footer"><span class="footer-mark"></span><span class="footer-word">CAIRN</span><span class="footer-spacer"></span><span class="footer-num"></span></div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span id="pos">01 / 15</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <span>·</span>
+  <a href="https://fittsjk.github.io/the-rush/" target="_blank" rel="noopener">Play The Rush</a>
+</div>
+
+<script>
+const MARK = '<svg viewBox="0 0 60 39" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="0" width="30" height="11"/><rect x="7.5" y="14" width="45" height="11"/><rect x="0" y="28" width="60" height="11"/></svg>';
+const slides = [...document.querySelectorAll('.slide')];
+const pad = n => String(n).padStart(2, '0');
+slides.forEach((s, i) => {
+  s.querySelector('.footer-mark').innerHTML = MARK;
+  s.querySelector('.footer-num').textContent = pad(i + 1) + ' / ' + pad(slides.length);
+});
+let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function show(i){
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  document.getElementById('pos').textContent = pad(cur + 1) + ' / ' + pad(slides.length);
+  history.replaceState(null, '', '#' + (cur + 1));
+  if(slides[cur].id === 's06') requestAnimationFrame(drawLoop);
+}
+document.addEventListener('keydown', e => {
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); show(cur + 1); }
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); show(cur - 1); }
+  if(e.key === 'Home') show(0);
+  if(e.key === 'End') show(slides.length - 1);
+});
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+
+/* loop connectors: straight arrows between nodes, plus a right-angle return from the last node to the first */
+function drawLoop(){
+  const svg = document.getElementById('loopLines'), box = svg.getBoundingClientRect();
+  const nodes = [...document.querySelectorAll('#s06 .node')].map(n => { const r = n.getBoundingClientRect(); return {l:r.left-box.left, r:r.right-box.left, t:r.top-box.top, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left}; });
+  if(!nodes.length || !box.width) return;
+  const stroke = 'rgba(242,239,233,.3)', mid = (nodes[0].t + nodes[0].b) / 2, a = 6;
+  const head = (x, y, dir) => dir === 'r' ? `M${x-a},${y-a} L${x},${y} L${x-a},${y+a}` : `M${x-a},${y+a} L${x},${y} L${x+a},${y+a}`;
+  let d = '';
+  for(let i = 0; i < nodes.length - 1; i++){ const x1 = nodes[i].r + 4, x2 = nodes[i+1].l - 4; d += `M${x1},${mid} L${x2},${mid} ` + head(x2, mid, 'r') + ' '; }
+  const low = Math.max(...nodes.map(n => n.b)) + 22, last = nodes[nodes.length-1], first = nodes[0];
+  d += `M${last.cx},${last.b + 4} L${last.cx},${low} L${first.cx},${low} L${first.cx},${first.b + 4} ` + head(first.cx, first.b + 4, 'u');
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+}
+addEventListener('resize', () => { if(slides[cur].id === 's06') drawLoop(); });
+document.fonts && document.fonts.ready.then(() => { if(slides[cur].id === 's06') drawLoop(); });
+show(cur);
+</script>
+</body>
+</html>

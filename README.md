@@ -2,7 +2,7 @@
 
 A short browser game about help desk MFA resets: a customer-service speed game at a fictional resort chain that turns out to be security training.
 
-**Play:** https://fittsjk.github.io/the-rush/
+**Play:** https://fittsjk.github.io/the-rush/ · **Design briefing:** https://fittsjk.github.io/the-rush/design/
 
 Designed and built by Jon Fitts · Cairn Digital Studio. Ridgeline Resorts & Casinos and everyone in it are fictional; statistics are illustrative.
 
